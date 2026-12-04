@@ -1,9 +1,7 @@
 ---
 name: pr
-description: Commit and push if needed, then create a GitHub PR or GitLab MR with generated title and description.
-disable-model-invocation: true
+description: Commit and push if needed, then create a GitHub PR or GitLab MR with generated title and description. Use when the task calls for opening a pull or merge request.
 argument-hint: "[instructions] [--base <branch>] [--draft] [--lang en|pl] [--redetect] [--config]"
-allowed-tools: Bash(git *), Bash(gh *), Bash(glab *), Bash(curl *), Bash(ssh *), Bash(GH_TOKEN=*), Bash(GITLAB_TOKEN=*)
 ---
 
 # pr

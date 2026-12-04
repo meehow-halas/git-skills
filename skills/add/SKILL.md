@@ -1,9 +1,7 @@
 ---
 name: add
-description: Stage changes like git add. Default is everything; arguments narrow it to given paths or to a described subset.
-disable-model-invocation: true
+description: Stage changes like git add. Default is everything; arguments narrow it to given paths or to a described subset. Use when the task calls for staging changes.
 argument-hint: "[paths or instructions] [--dry-run] [--config]"
-allowed-tools: Bash(git *)
 ---
 
 # add

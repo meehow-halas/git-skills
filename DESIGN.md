@@ -19,8 +19,8 @@ Supported hosts: **github.com** and **gitlab.com**. Self-hosted is not supported
 
 ### General rules for all skills
 
-- `disable-model-invocation: true`. Skills that change repository state or send data outside are started only by the user (`/name`).
-- `allowed-tools` limited to the commands needed (e.g. `Bash(git *)`, `Bash(gh *)`, `Bash(glab *)`).
+- Skills can be started by the user (`/name`) or by the agent when the task calls for the operation (no `disable-model-invocation`).
+- No `allowed-tools`: a skill pre-approves nothing; the user's harness permissions decide what runs and what prompts.
 - Separate skills with short, clear purposes. Shared logic is a reference to another skill (e.g. pr invokes the commit and push procedures), not a copy.
 - commit, push and pr run without confirmation: by default they add everything, commit, push and (pr) create the PR/MR. Exception: a commit or push on `main`/`master` waits for confirmation. The user narrows the scope in the prompt (files, directories, "only staged"); other changes are left untouched and reported. Secrets and artifacts are always excluded and reported (see the `/_pr` flow in section 8).
 - Called with `--config`, a skill shows the current settings and allows changing them.
@@ -173,11 +173,11 @@ Each step of the chain that fails passes control to the next and tells the user 
 - **2026-11-10** — Version 0.2.1: version was not bumped after the 0.2.0 skill changes, so copy-mode `update` left installed skills stale. Rule added in section 12: bump on every change to `skills/` or the installer. Push to `main`/`master` confirmation wording aligned with the push skill.
 - **2026-11-26** — commit: check the saved message for trailers added outside the skill (Cursor commit attribution adds `Co-authored-by` even with `skills.commit.coauthor false`). Report only; amending rewrites history and the tool may add the line again. Version 0.2.3.
 - **2026-11-27** — pr: SSH host aliases (`github.com-private`) resolved with `ssh -G`; `gh` runs as the account owning the remote's SSH key (`ssh -T` + `gh auth token -u`). Commit author per account is left to git config (`includeIf hasconfig:remote.*.url`), documented in README. Version 0.2.4.
+- **2026-12-04** — `disable-model-invocation` removed from all skills: agents may invoke them without the user typing the name. `allowed-tools` removed too: it pre-approved commands (e.g. `git *`, `curl *`, `ssh *`) without a prompt, which with agent invocation would bypass the user's confirmation. Version 0.2.5.
 
 ## 10. Open points
 
 - Verify the global paths of each harness (section 12) against installed versions before the first release. Sources: official Cursor and Codex documentation; for OpenCode, third-party sources.
-- Behaviour of Claude Code–specific frontmatter fields (`disable-model-invocation`, `allowed-tools`) in other harnesses. Assumed that unknown fields are ignored (unverified). If a harness rejects them, the installer generates simplified frontmatter.
 
 ## 11. Extending
 

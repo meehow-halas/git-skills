@@ -1,9 +1,7 @@
 ---
 name: pull
-description: Pull the current branch (rebase + autostash by default) and show new commits.
-disable-model-invocation: true
+description: Pull the current branch (rebase + autostash by default) and show new commits. Use when the task calls for pulling remote changes.
 argument-hint: "[--ff-only | --rebase] [--config]"
-allowed-tools: Bash(git *)
 ---
 
 # pull

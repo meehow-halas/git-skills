@@ -524,8 +524,7 @@ For a private and a work account on one machine. Push and `/_pr` follow the SSH 
 
 ## Safety
 
-- All skills have `disable-model-invocation: true`: only you start them.
-- `allowed-tools` is limited to `git`, `gh`, `glab` and `curl`.
+- You start the skills (`/_commit`), or the agent does when your task calls for the git operation. Skills pre-approve no commands: your harness permissions decide what runs and what prompts.
 - Skills never run `--force` or `--no-verify`, never `--amend` unless asked, never resolve conflicts on their own, and never discard changes without explicit confirmation.
 - Files that look sensitive (`.env`, `*.pem`, keys, credentials) and large binaries or build artifacts are excluded from staging and reported.
 - `/_push` stops if the branch is behind its remote. It does not merge or rebase automatically; run `/_pull` first.
