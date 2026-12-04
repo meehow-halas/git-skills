@@ -173,7 +173,8 @@ Each step of the chain that fails passes control to the next and tells the user 
 - **2026-11-10** — Version 0.2.1: version was not bumped after the 0.2.0 skill changes, so copy-mode `update` left installed skills stale. Rule added in section 12: bump on every change to `skills/` or the installer. Push to `main`/`master` confirmation wording aligned with the push skill.
 - **2026-11-26** — commit: check the saved message for trailers added outside the skill (Cursor commit attribution adds `Co-authored-by` even with `skills.commit.coauthor false`). Report only; amending rewrites history and the tool may add the line again. Version 0.2.3.
 - **2026-11-27** — pr: SSH host aliases (`github.com-private`) resolved with `ssh -G`; `gh` runs as the account owning the remote's SSH key (`ssh -T` + `gh auth token -u`). Commit author per account is left to git config (`includeIf hasconfig:remote.*.url`), documented in README. Version 0.2.4.
-- **2026-12-04** — `disable-model-invocation` removed from all skills: agents may invoke them without the user typing the name. `allowed-tools` removed too: it pre-approved commands (e.g. `git *`, `curl *`, `ssh *`) without a prompt, which with agent invocation would bypass the user's confirmation. Version 0.2.5.
+- **2026-12-04** — `disable-model-invocation` removed from all skills: agents may invoke them without the user typing the name. `allowed-tools` removed too: it pre-approved commands (e.g. `git *`, `curl *`, `ssh *`) without a prompt, which with agent invocation would bypass the user's confirmation. Version 0.2.4.
+- **2026-12-04** — Version bumped only in the `dev` → `main` PR, size decided at PR creation. Replaces the bump-on-every-change rule from 0.2.1; it produced too many versions.
 
 ## 10. Open points
 
@@ -235,6 +236,6 @@ Rules:
 ### Versioning and releases
 
 - SemVer in `package.json`. Git tag `vX.Y.Z` = release (no tags created yet). The version in `.git-skills.json` lets `update`/`list` detect a mismatch.
-- Bump `version` in `package.json` whenever `skills/` or the installer change. Copy-mode `update` skips a skill whose version is unchanged, so a change without a bump never reaches installed copies.
+- Bump `version` in `package.json` only in a PR from `dev` to `main`, never in feature commits or on `dev` in between. How much to bump is decided when that PR is created: ask the user. A bump is required if `skills/` or the installer changed since `main`: copy-mode `update` skips a skill whose version is unchanged.
 - Installing from git without a tag = HEAD of the default branch (the "edge" channel).
 - **2026-11-13** — commit/push/pr no longer ask. Default scope = all changes (staged ignored as a limiter); the prompt narrows it ("only staged", paths, directories). Push sets upstream on `origin` silently. `--commit` removed from push. Confirmation kept for commit/push on `main`/`master`. Version 0.2.2.
