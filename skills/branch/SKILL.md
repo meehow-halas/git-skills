@@ -1,6 +1,6 @@
 ---
 name: branch
-description: Switch git branch by name or fragment; create new branches from the current branch (or a base the user names); handle uncommitted changes. Use when the task calls for switching or creating a branch.
+description: INVOKE before running git switch, checkout or branch creation yourself. Switch git branch by name or fragment; create new branches from the current branch (or a base the user names); handle uncommitted changes. Applies to any request in any language, including a short confirmation of your own offer ("yes", "do it").
 argument-hint: "<branch | fragment | -> [-n|--new] [--config]"
 ---
 

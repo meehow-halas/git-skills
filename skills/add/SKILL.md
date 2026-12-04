@@ -1,6 +1,6 @@
 ---
 name: add
-description: Stage changes like git add. Default is everything; arguments narrow it to given paths or to a described subset. Use when the task calls for staging changes.
+description: INVOKE before running git add yourself. Stage changes like git add. Default is everything; arguments narrow it to given paths or to a described subset. Applies to any request in any language, including a short confirmation of your own offer ("yes", "do it").
 argument-hint: "[paths or instructions] [--dry-run] [--config]"
 ---
 
