@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Stage and commit current changes with a generated message. Optionally push when asked. Use when the task calls for a git commit.
+description: INVOKE before running git commit yourself. Stage and commit current changes with a generated message. Optionally push when asked. Applies to any request in any language, including a short confirmation of your own offer ("yes", "do it").
 argument-hint: "[message] [--lang en|pl] [--style conventional|detected] [--push] [--redetect] [--config]"
 ---
 

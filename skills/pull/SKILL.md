@@ -1,6 +1,6 @@
 ---
 name: pull
-description: Pull the current branch (rebase + autostash by default) and show new commits. Use when the task calls for pulling remote changes.
+description: INVOKE before running git pull yourself. Pull the current branch (rebase + autostash by default) and show new commits. Applies to any request in any language, including a short confirmation of your own offer ("yes", "do it").
 argument-hint: "[--ff-only | --rebase] [--config]"
 ---
 

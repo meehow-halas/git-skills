@@ -1,6 +1,6 @@
 ---
 name: push
-description: Commit uncommitted changes if any, then push the current branch safely (fetch first, never force without being told). Use when the task calls for pushing to the remote.
+description: INVOKE before running git push yourself. Commit uncommitted changes if any, then push the current branch safely (fetch first, never force without being told). Applies to any request in any language, including a short confirmation of your own offer ("yes", "do it").
 argument-hint: "[instructions] [--force-with-lease] [--config]"
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: pr
-description: Commit and push if needed, then create a GitHub PR or GitLab MR with generated title and description. Use when the task calls for opening a pull or merge request.
+description: INVOKE before running gh pr create or glab mr create yourself. Commit and push if needed, then create a GitHub PR or GitLab MR with generated title and description. Applies to any request in any language, including a short confirmation of your own offer ("yes", "do it").
 argument-hint: "[instructions] [--base <branch>] [--draft] [--lang en|pl] [--redetect] [--config]"
 ---
 
