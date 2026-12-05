@@ -236,6 +236,6 @@ Rules:
 ### Versioning and releases
 
 - SemVer in `package.json`. Git tag `vX.Y.Z` = release (no tags created yet). The version in `.git-skills.json` lets `update`/`list` detect a mismatch.
-- Bump `version` in `package.json` only in a PR from `dev` to `main`, never in feature commits or on `dev` in between. How much to bump is decided when that PR is created: ask the user. A bump is required if `skills/` or the installer changed since `main`: copy-mode `update` skips a skill whose version is unchanged.
+- Versioning rules (which paths are shipped, when to bump, CHANGELOG, tagging): see `CLAUDE.md`, "Versioning". Copy-mode `update` skips a skill whose version is unchanged, so a change under `skills/` must bump that skill's version.
 - Installing from git without a tag = HEAD of the default branch (the "edge" channel).
 - **2026-11-13** — commit/push/pr no longer ask. Default scope = all changes (staged ignored as a limiter); the prompt narrows it ("only staged", paths, directories). Push sets upstream on `origin` silently. `--commit` removed from push. Confirmation kept for commit/push on `main`/`master`. Version 0.2.2.
